@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Student Management System</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/aboutus">About Us</a></li>
+                <li><a href="/contactus">Contact Us</a></li>
+                <li><a href="/student">Students</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- Display About Us Content -->
+            {% if about %}
+            <div class="content-box">
+                <h1>{{ about.title }}</h1>
+                {% if about.image %}
+                    <div style="text-align: center; margin: 1.5rem 0;">
+                        <img src="{{ about.image.url }}" alt="{{ about.title }}" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); display: inline-block;">
+                    </div>
+                {% endif %}
+                <div style="font-size: 1.1rem; line-height: 1.8; margin-top: 1.5rem;">{{ about.description|linebreaks }}</div>
+            </div>
+            {% else %}
+            <div class="content-box">
+                <h1>About Us</h1>
+                <p><em>No about us information available. Please fill out the form below to add content.</em></p>
+            </div>
+            {% endif %}
+
+            <!-- About Us Form -->
+            <div class="content-box" style="margin-top: 2rem;">
+                <h2>{% if about %}Update About Us{% else %}Add About Us Content{% endif %}</h2>
+                <div class="contact-form">
+                    <form method="post" action="{% url 'aboutus' %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="title">Title:</label>
+                            <input type="text" id="title" name="title" value="{% if about %}{{ about.title }}{% endif %}" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description">Description:</label>
+                            <textarea id="description" name="description" required>{% if about %}{{ about.description }}{% endif %}</textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="image">Image (optional):</label>
+                            <input type="file" id="image" name="image" accept="image/*">
+                            {% if about and about.image %}
+                                <p style="margin-top: 0.5rem;color: #666; font-size: 0.9rem;">Current image: {{ about.image.name }}</p>
+                            {% endif %}
+                        </div>
+                        
+                        <button type="submit" class="btn">{% if about %}Update{% else %}Submit{% endif %}</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Student Management System. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

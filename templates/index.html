@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Student Management System</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/aboutus">About Us</a></li>
+                <li><a href="/contactus">Contact Us</a></li>
+                <li><a href="/student">Students</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <div class="content-box">
+                <h1>Welcome to Student Management System</h1>
+                <p>This is a comprehensive platform designed to manage student information efficiently. Our system provides an easy-to-use interface for viewing and managing student records.</p>
+                
+                <h2>Features</h2>
+                <ul style="margin-left: 2rem; margin-top: 1rem;">
+                    <li style="margin-bottom: 0.5rem;">View all student details in one place</li>
+                    <li style="margin-bottom: 0.5rem;">Access student information from database</li>
+                    <li style="margin-bottom: 0.5rem;">Modern and responsive design</li>
+                    <li style="margin-bottom: 0.5rem;">Easy navigation between pages</li>
+                </ul>
+
+                <p style="margin-top: 2rem;">
+                    <a href="/student" class="btn" style="text-decoration: none; display: inline-block;">View Students</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Student Management System. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

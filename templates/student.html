@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students - Student Management System</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/aboutus">About Us</a></li>
+                <li><a href="/contactus">Contact Us</a></li>
+                <li><a href="/student">Students</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- Add Student Form -->
+            <div class="content-box">
+                <h1>Add New Student</h1>
+                <div class="contact-form">
+                    <form method="post" action="{% url 'student' %}">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="name">Name:</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="age">Age:</label>
+                            <input type="number" id="age" name="age" min="1" max="150" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="course">Course:</label>
+                            <input type="text" id="course" name="course" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="enrollment_date">Enrollment Date:</label>
+                            <input type="date" id="enrollment_date" name="enrollment_date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gpa">GPA (optional):</label>
+                            <input type="number" id="gpa" name="gpa" step="0.01" min="0" max="4.0" placeholder="e.g., 3.75">
+                        </div>
+                        
+                        <button type="submit" class="btn">Add Student</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Student List -->
+            <div class="content-box" style="margin-top: 2rem;">
+                <h1>Student Details</h1>
+                
+                {% if students %}
+                    <table class="student-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Age</th>
+                                <th>Course</th>
+                                <th>Enrollment Date</th>
+                                <th>GPA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in students %}
+                            <tr>
+                                <td>{{ student.name }}</td>
+                                <td>{{ student.email }}</td>
+                                <td>{{ student.age }}</td>
+                                <td>{{ student.course }}</td>
+                                <td>{{ student.enrollment_date }}</td>
+                                <td>{% if student.gpa %}{{ student.gpa }}{% else %}N/A{% endif %}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <div class="empty-state">
+                        <p>No students found in the database.</p>
+                        <p>Use the form above to add students.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Student Management System. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
